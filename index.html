@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SnapZone — Your moments. Beautifully organized. Upload, preview and organize your photos in a premium client-side gallery." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C3AED'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='white'/%3E%3C/svg%3E" />
+    <title>SnapZone — Your moments. Beautifully organized.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <!-- ============ NAVIGATION ============ -->
+    <header class="navbar" id="navbar">
+      <div class="container navbar__inner">
+        <a href="#" class="navbar__brand" aria-label="SnapZone home">
+          <span class="navbar__logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+              <circle cx="12" cy="13" r="3.5" />
+            </svg>
+          </span>
+          <span class="navbar__name">Snap<em>Zone</em></span>
+        </a>
+        <nav class="navbar__nav" aria-label="Primary">
+          <a href="#upload" class="navbar__link">Upload</a>
+          <a href="#gallery" class="navbar__link">Gallery</a>
+        </nav>
+        <button class="btn btn--primary navbar__cta" id="navUploadBtn" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Upload photos</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="container hero__inner">
+          <span class="hero__badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
+            </svg>
+            Premium photo gallery
+          </span>
+          <h1 class="hero__title">Your moments.<br /><span>Beautifully organized.</span></h1>
+          <p class="hero__subtitle">
+            Upload your favorite photos, preview them instantly and keep them organized
+            in an elegant private gallery — all stored safely in your browser.
+          </p>
+          <div class="hero__actions">
+            <button class="btn btn--primary btn--lg" id="heroUploadBtn" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span>Get started</span>
+            </button>
+            <a class="btn btn--ghost btn--lg" href="#gallery">View gallery</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ UPLOAD ============ -->
+      <section class="upload" id="upload">
+        <div class="container">
+          <div
+            class="dropzone"
+            id="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Upload images: click, or drag and drop image files here"
+          >
+            <input
+              type="file"
+              id="fileInput"
+              accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+              multiple
+              hidden
+            />
+            <div class="dropzone__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.8" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+            </div>
+            <h2 class="dropzone__title">Drag &amp; drop your images here</h2>
+            <p class="dropzone__hint">or click to browse your files</p>
+            <p class="dropzone__meta">JPG, JPEG, PNG, WEBP &middot; up to 5&nbsp;MB each &middot; multiple files supported</p>
+            <button class="btn btn--primary dropzone__btn" id="browseBtn" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" /><path d="M5 12h14" />
+              </svg>
+              <span>Select images</span>
+            </button>
+          </div>
+
+          <!-- Upload progress -->
+          <div class="upload-status" id="uploadStatus" hidden>
+            <div class="upload-status__row">
+              <span class="upload-status__text" id="uploadStatusText">Processing images…</span>
+              <button class="upload-status__dismiss" id="uploadStatusDismiss" type="button" aria-label="Dismiss status">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="upload-status__bar" aria-hidden="true">
+              <div class="upload-status__fill" id="uploadStatusFill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GALLERY ============ -->
+      <section class="gallery" id="gallery">
+        <div class="container">
+          <!-- Statistics -->
+          <div class="stats" id="stats">
+            <div class="stat">
+              <span class="stat__value" id="statTotal">0</span>
+              <span class="stat__label">Total images</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" id="statSize">0 B</span>
+              <span class="stat__label">Total size</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" id="statLargest">—</span>
+              <span class="stat__label">Largest file</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" id="statLast">—</span>
+              <span class="stat__label">Last upload</span>
+            </div>
+          </div>
+
+          <!-- Toolbar -->
+          <div class="toolbar">
+            <div class="toolbar__filters" id="filterGroup" role="group" aria-label="Filter by format">
+              <button class="chip chip--active" type="button" data-filter="all">All images</button>
+              <button class="chip" type="button" data-filter="jpg">JPG / JPEG</button>
+              <button class="chip" type="button" data-filter="png">PNG</button>
+              <button class="chip" type="button" data-filter="webp">WEBP</button>
+            </div>
+            <div class="toolbar__sort">
+              <label class="toolbar__sort-label" for="sortSelect">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 6h18M7 12h10M10 18h4" />
+                </svg>
+                Sort
+              </label>
+              <select class="select" id="sortSelect" aria-label="Sort gallery">
+                <option value="newest" selected>Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="name">Filename A–Z</option>
+                <option value="size">Size: smallest first</option>
+              </select>
+            </div>
+            <button class="btn btn--danger-outline" id="clearAllBtn" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18" /><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              </svg>
+              <span>Clear all</span>
+            </button>
+          </div>
+
+          <!-- Grid -->
+          <div class="gallery__grid" id="galleryGrid"></div>
+
+          <!-- Empty state -->
+          <div class="empty" id="emptyState">
+            <div class="empty__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.8" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+            </div>
+            <h3 class="empty__title" id="emptyTitle">Your gallery is waiting</h3>
+            <p class="empty__text" id="emptyText">Upload your first images to see them beautifully organized here.</p>
+            <button class="btn btn--primary" id="emptyUploadBtn" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" /><path d="M5 12h14" />
+              </svg>
+              <span>Upload images</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <span class="navbar__logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+              <circle cx="12" cy="13" r="3.5" />
+            </svg>
+          </span>
+          <div>
+            <p class="footer__name">Snap<em>Zone</em></p>
+            <p class="footer__tagline">Your moments. Beautifully organized.</p>
+          </div>
+        </div>
+        <p class="footer__note">All images are stored locally in your browser using IndexedDB. Nothing leaves your device.</p>
+        <p class="footer__copy">&copy; 2026 SnapZone. Built with vanilla HTML, CSS and JavaScript.</p>
+      </div>
+    </footer>
+
+    <!-- ============ IMAGE VIEWER MODAL ============ -->
+    <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+      <div class="viewer__backdrop" id="viewerBackdrop"></div>
+      <button class="viewer__close" id="viewerClose" type="button" aria-label="Close viewer">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <button class="viewer__nav viewer__nav--prev" id="viewerPrev" type="button" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+      <figure class="viewer__stage">
+        <img class="viewer__img" id="viewerImg" src="" alt="" />
+        <figcaption class="viewer__caption">
+          <span class="viewer__filename" id="viewerFilename"></span>
+          <span class="viewer__position" id="viewerPosition"></span>
+        </figcaption>
+      </figure>
+      <button class="viewer__nav viewer__nav--next" id="viewerNext" type="button" aria-label="Next image">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- ============ TOASTS ============ -->
+    <div class="toasts" id="toastRegion" aria-live="polite"></div>
+
+    <!-- ============ CONFIRM DIALOG ============ -->
+    <div class="confirm" id="confirmDialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+      <div class="confirm__backdrop" id="confirmBackdrop"></div>
+      <div class="confirm__card">
+        <h3 class="confirm__title" id="confirmTitle">Clear all images?</h3>
+        <p class="confirm__text" id="confirmText">This permanently removes every image from your gallery. This action cannot be undone.</p>
+        <div class="confirm__actions">
+          <button class="btn btn--ghost" id="confirmCancel" type="button">Cancel</button>
+          <button class="btn btn--danger" id="confirmAccept" type="button">Clear everything</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
